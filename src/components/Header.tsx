@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -15,11 +16,11 @@ const Header = () => {
   }, []);
 
   const navLinks = [
-    { href: "#benefits", label: "Benefits" },
-    { href: "#about", label: "About" },
-    { href: "#who-we-help", label: "Who We Help" },
-    { href: "#pricing", label: "Pricing" },
-    { href: "#faq", label: "FAQ" },
+    { href: "/#benefits", label: "Benefits" },
+    { href: "/#about", label: "About" },
+    { href: "/#who-we-help", label: "Who We Help" },
+    { href: "/#pricing", label: "Pricing" },
+    { href: "/faq", label: "FAQ", isRoute: true },
   ];
 
   return (
@@ -43,15 +44,25 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sleek-grey-dark hover:text-forest transition-colors font-medium text-sm link-underline"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              link.isRoute ? (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className="text-sleek-grey-dark hover:text-forest transition-colors font-medium text-sm link-underline"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-sleek-grey-dark hover:text-forest transition-colors font-medium text-sm link-underline"
+                >
+                  {link.label}
+                </a>
+              )
+            )}
             <Button asChild variant="cta" size="sm">
               <a href="#contact">Get a Free Quote</a>
             </Button>
@@ -71,16 +82,27 @@ const Header = () => {
         {isMobileMenuOpen && (
           <div className="md:hidden mt-4 pb-4 animate-fade-in">
             <div className="flex flex-col gap-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-sleek-grey-dark hover:text-forest hover:bg-forest/5 transition-colors font-medium py-3 px-3 rounded-lg text-base"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {navLinks.map((link) =>
+                link.isRoute ? (
+                  <Link
+                    key={link.href}
+                    to={link.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-sleek-grey-dark hover:text-forest hover:bg-forest/5 transition-colors font-medium py-3 px-3 rounded-lg text-base"
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-sleek-grey-dark hover:text-forest hover:bg-forest/5 transition-colors font-medium py-3 px-3 rounded-lg text-base"
+                  >
+                    {link.label}
+                  </a>
+                )
+              )}
               <Button asChild variant="cta" className="mt-3 h-12">
                 <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
                   Get a Free Quote
